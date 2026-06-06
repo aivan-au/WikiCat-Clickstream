@@ -1,0 +1,319 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  background-color: #ffffff; /* Squeaky clean pure white background */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 960px;
+  margin: 12px auto; /* Reduced margins to save vertical space */
+  padding: 0 16px;
+}
+
+.header-top-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Navigation Tabs */
+.chart-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.tab-btn {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  padding: 6px 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.tab-btn.active:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+header {
+  background: transparent; /* Removed shaded card wrapper */
+  border-radius: 0;
+  padding: 8px 0 16px; /* Reduced vertical paddings */
+  box-shadow: none; /* Removed shadow */
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9; /* Flat, clean hairline border divider */
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.35rem; /* Slightly more compact header size */
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 0.9rem;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-label {
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Play/Pause & Replay Buttons */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+button:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* Play & Pause States */
+button#play-pause.play {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+button#play-pause.play:hover {
+  background: #1d4ed8;
+}
+
+button#play-pause.pause {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+button#play-pause.pause:hover {
+  background: #dc2626;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+/* Segmented Speed Button Group */
+.speed-selector {
+  display: inline-flex;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.speed-selector .speed-btn {
+  border: none;
+  border-radius: 0;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: #475569;
+  box-shadow: none;
+}
+
+.speed-selector .speed-btn:not(:last-child) {
+  border-right: 1px solid #e2e8f0;
+}
+
+.speed-selector .speed-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.speed-selector .speed-btn.active {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+/* Dynamic Elegant slider */
+#frame-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: min(240px, 35vw); /* More compact slider width */
+  height: 5px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+#frame-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#frame-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+#frame-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+}
+
+#frame-label {
+  min-width: 5rem;
+  font-weight: 700;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+  background: #eff6ff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* Chart Container and styling */
+main {
+  background: transparent; /* Removed shaded card wrapper */
+  border-radius: 0;
+  padding: 4px 0 0; /* Extremely tight paddings for compact vertical size */
+  box-shadow: none; /* Removed shadow */
+}
+
+#chart {
+  width: 100%;
+}
+
+#chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Beautiful bar elements */
+.bar rect {
+  transition: fill 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.04));
+}
+
+.bar-label {
+  font-size: 1.08rem;
+  font-weight: 600;
+  fill: #475569;
+  dominant-baseline: central;
+}
+
+.bar-value {
+  font-size: 1.08rem;
+  font-weight: 700;
+  fill: #0f172a;
+  dominant-baseline: central;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Axis Styling */
+.axis .domain,
+.grid .domain {
+  display: none;
+}
+
+.axis text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  fill: #64748b;
+}
+
+.axis line {
+  stroke: #cbd5e1;
+}
+
+.date-label {
+  font-size: 3.2rem; /* Shrunk slightly for better spacing */
+  font-weight: 800;
+  fill: #cbd5e1;
+  opacity: 0.45;
+  letter-spacing: -0.05em;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Custom CSS Floating Tooltip */
+.tooltip {
+  position: absolute;
+  text-align: left;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  background: #ffffff; /* Crisp white background */
+  color: #0f172a; /* Dark text for contrast */
+  border: 1px solid #e2e8f0; /* Soft border */
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.08); /* Sophisticated light shadow */
+  line-height: 1.3;
+  z-index: 9999;
+  transition: opacity 0.15s ease;
+}
+
+.tooltip strong {
+  color: #0f172a; /* Consistent bold text color */
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clickstream bar chart race</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top-row">
+        <h1 id="chart-title">Top-10 Sources by Proportion of Clicks to Climate Change page</h1>
+        <nav class="chart-tabs">
+          <button type="button" class="tab-btn active" data-target="global">Globally</button>
+          <button type="button" class="tab-btn" data-target="australian">In Australia</button>
+        </nav>
+      </div>
+      <div id="controls">
+        <button id="play-pause" class="pause" type="button">
+          Pause
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="replay" type="button">
+          Replay
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><path d="M12 5V1L7 6l5 4V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"/></svg>
+        </button>
+        
+        <div class="control-group">
+          <label for="frame-slider">Month:</label>
+          <input id="frame-slider" type="range" min="0" value="0">
+          <span id="frame-label"></span>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Speed:</span>
+          <div class="speed-selector">
+            <button type="button" class="speed-btn" data-speed="1800">Slower</button>
+            <button type="button" class="speed-btn active" data-speed="1200">Normal</button>
+            <button type="button" class="speed-btn" data-speed="600">Faster</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="chart"></div>
+    </main>
+  </div>
+  <div id="tooltip" class="tooltip" style="opacity: 0;"></div>
+  <script type="module" src="race.js"></script>
+</body>
+</html>
